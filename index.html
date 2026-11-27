@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>T²GRN Clean Stream Kitchen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#111;--mute:#6f6f68;--line:#e2e2dc;--lime:#c6f51a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "DM Sans",system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.logo{background:#111;color:var(--lime);font-weight:700;font-size:20px;padding:6px 13px;border-radius:12px;letter-spacing:.5px}
+.logo sup{font-size:.6em}.hr{display:flex;gap:8px;align-items:center}
+.stn,.txt{font:inherit;font-size:15px;border:2px solid var(--lime);border-radius:12px;padding:9px 12px;background:var(--card);color:var(--ink)}
+.txt{width:100%;margin:8px 0;font-size:16px}
+.demo{margin:0;padding:8px 20px;background:var(--lime);color:#111;font-size:13px;font-weight:500}
+main{padding:20px 20px 120px;max-width:520px;margin:auto}
+h1{font:400 34px/1.1 "DM Serif Display",Georgia,serif;margin:6px 0 8px}h3{margin:8px 0 2px;font-size:20px}
+.sub,small,.note{color:var(--mute)}.sub{margin:0 0 18px;font-size:17px}.note{text-align:center;font-size:14px;margin:14px 0}
+.card{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--lime);border-radius:16px;padding:16px 18px;margin:0 0 12px;font:inherit}
+.opt{position:relative;cursor:pointer}.opt b{display:block;font-size:18px}.opt span{color:var(--mute);font-size:14px}
+.opt.on{border-color:var(--ink);box-shadow:0 0 0 3px var(--lime)}
+.dot{position:absolute;right:16px;top:16px;width:20px;height:20px;border-radius:50%;background:var(--lime);border:2px solid #111;display:none}.on .dot{display:block}
+label{display:block;color:var(--mute);font-size:14px}
+.row{display:flex;align-items:center;gap:10px}
+#kg{flex:1;min-width:0;font:700 32px "DM Sans",sans-serif;border:0;background:transparent;color:var(--ink);outline:0;text-align:center}
+.sq{width:46px;height:46px;border-radius:12px;border:2px solid var(--lime);background:var(--card);color:var(--ink);font-size:24px;cursor:pointer}
+.seg{display:flex;gap:8px;margin:0 0 12px}.card .seg{margin:8px 0}
+.seg button{flex:1;padding:12px;border-radius:12px;border:2px solid var(--lime);background:var(--card);color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+.seg .on{background:#111;color:var(--lime);border-color:#111}
+.btn{width:100%;padding:16px;border-radius:14px;border:2px solid var(--lime);background:#111;color:var(--lime);font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.btn.sm{width:auto;padding:10px 16px;font-size:15px;margin-top:8px}.btn.ghost{background:var(--card);color:var(--ink)}
+.err{color:#b3261e;margin:0 0 10px;min-height:1px;font-size:14px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:2px solid var(--lime);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;padding:14px 0;border:0;background:none;color:var(--mute);font:inherit;font-weight:500;cursor:pointer}
+nav .on{color:var(--ink);font-weight:700;box-shadow:inset 0 3px 0 var(--lime)}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--lime);color:#111;font-size:12px;font-weight:700}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.g .card{margin:0;padding:12px}.g b{font-size:26px;display:block}.g span{font-size:12px;color:var(--mute)}
+.chart{display:flex;gap:6px;height:160px}.col{flex:1;display:flex;flex-direction:column}.wrap{flex:1;display:flex;align-items:flex-end}
+.bar{width:100%;display:flex;flex-direction:column-reverse;border:2px solid var(--ink);border-radius:8px;overflow:hidden}.bar i{display:block}
+.bar.e{height:100%;border:2px dashed var(--line)}.col small{font-size:11px;text-align:center;margin-top:6px}
+.lg{font-size:12px;color:var(--mute);margin-top:12px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 8px;border:1px solid var(--line);vertical-align:-1px}
+.big{display:block;font-size:28px;margin:2px 0}hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+summary{cursor:pointer;font-weight:700}ol{margin:10px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;z-index:5}#sheet.on{display:flex}
+.sh{background:var(--card);width:100%;max-width:520px;margin:auto;border-radius:24px 24px 0 0;border:2px solid var(--lime);padding:24px 24px 32px;text-align:center}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--lime);border:3px solid #111;color:#111;font-size:34px;line-height:58px;margin:0 auto 8px}
+.sh h2{font:400 32px "DM Serif Display",Georgia,serif;margin:0 0 6px}.sh p{margin:6px 0}.sh .btn{margin-top:10px}
+</style></head><body>
+<header><span class="logo">T<sup>2</sup>GRN</span>
+<div class="hr"><span id="off" class="pill" hidden>Offline: entries sync later</span>
+<select id="stn" class="stn" aria-label="Station"><option>Main prep</option><option>Pastry</option><option>Banquet kitchen</option></select></div></header>
+<p class="demo" id="demo">Demo mode: sample data, not hotel data</p>
+<main id="v"></main>
+<nav><button data-t="weigh">Weigh</button><button data-t="see">See</button><button data-t="hand">Hand over</button></nav>
+<div id="sheet"><div class="sh" id="sh"></div></div>
+<script>
+/* T²GRN Clean Stream Kitchen: front end.
+   DONE: weigh, see, hand over, sample data, offline flag, CSV.
+   TODO(AWS): replace the api object below with fetch() calls to API Gateway + Lambda + DynamoDB.
+   NOT YET: accounts, photo upload, carbon calculator, forecasting. */
+const KEY='t2grn_cleanstream_v1',$=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,8);
+const STR={plant:['Raw plant scraps','Peelings, trimmings, spoiled produce'],cooked:['Cooked and plate waste','Leftovers and plate scrapings'],general:['General waste','Packaging and anything else']};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dk=t=>new Date(t).toLocaleDateString('en-CA'),DAY=864e5;
+const api={load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}},save(d){try{localStorage.setItem(KEY,JSON.stringify(d));return true}catch(e){return false}}};
+function seed(){const now=Date.now(),e=[[1,'plant',12.4,1,22],[1,'cooked',9.1,1,31],[2,'plant',10.8,1,19],[2,'general',4.2,0,17],[3,'plant',13.5,0,26],[3,'cooked',8.4,1,24],[4,'plant',11.2,1,20],[5,'cooked',7.9,1,29],[5,'general',3.6,1,18]].map(([a,s,kg,c,t],i)=>({id:'s'+i,ts:now-a*DAY,s,kg,clean:!!c,secs:t,station:'Main prep',sample:1,synced:0}));
+return{e,l:[{id:'sl1',kg:12.4,status:'ready',station:'Main prep',sample:1}]}}
+let D=api.load()||seed();
+const st={tab:'weigh',s:null,w:'',c:null,t0:null,role:'rec',open:null,csv:0,station:'Main prep',storageError:false};
+const csv=()=>['date,station,stream,kg,clean,seconds,sample'].concat(D.e.map(x=>[new Date(x.ts).toISOString(),x.station,STR[x.s][0],x.kg,x.clean,x.secs,!!x.sample].join(','))).join('\n');
+
+function weigh(){return `<h1>What are you weighing?</h1><p class="sub">Pick the bin, read the scale, save.</p>
+${Object.entries(STR).map(([k,[a,b]])=>`<button class="card opt ${st.s==k?'on':''}" data-s="${k}"><b>${a}</b><span>${b}</span><i class="dot"></i></button>`).join('')}
+<div class="card"><label for="kg">Weight on the scale</label><div class="row"><button class="sq" data-w="-1" aria-label="Minus 1 kg">−</button><input id="kg" inputmode="decimal" placeholder="0.0" value="${esc(st.w)}"><b>kg</b><button class="sq" data-w="1" aria-label="Plus 1 kg">+</button></div></div>
+<div class="card"><label>Was the bin clean?</label><div class="seg"><button data-c="1" class="${st.c===true?'on':''}">Clean</button><button data-c="0" class="${st.c===false?'on':''}">Not clean</button></div><small>Clean means no plastic, cutlery, oil or other non-food items.</small></div>
+<p class="err" id="err"></p><button class="btn" data-a="save">Save weigh-in</button>
+<p class="note">Food waste only. Cooked food, meat and dairy are never offered to recipients.</p>
+<details class="card"><summary>Why do we record the time?</summary><p class="sub" style="font-size:14px;margin:8px 0 0">We time each weigh-in to learn whether weighing fits a busy kitchen. It measures the system, not the people.</p></details>`}
+
+function see(){const today=new Date();today.setHours(0,0,0,0);const days=[...Array(7)].map((_,i)=>{const t=new Date(today);t.setDate(today.getDate()-(6-i));return{k:dk(t),n:t.toLocaleDateString('en',{weekday:'short'})}});
+const entries=D.e.filter(x=>x.station==st.station&&days.some(d=>dk(x.ts)==d.k));
+const tot=days.map(d=>{const r={plant:0,cooked:0,general:0};entries.filter(x=>dk(x.ts)==d.k).forEach(x=>r[x.s]+=x.kg);return r}),sum=r=>r.plant+r.cooked+r.general,mx=Math.max(1,...tot.map(sum));
+const logged=tot.filter(r=>sum(r)>0).length,sc=entries.map(x=>x.secs).filter(Boolean).sort((a,b)=>a-b),med=sc.length?sc[sc.length>>1]:0;
+const cl=entries.length?Math.round(100*entries.filter(x=>x.clean).length/entries.length):0,avg=logged?tot.reduce((a,r)=>a+sum(r),0)/logged:0;
+const cols=days.map((d,i)=>{const r=tot[i],s=sum(r);return `<div class="col"><div class="wrap">${s?`<div class="bar" style="height:${Math.max(8,100*s/mx)}%"><i style="flex:${r.plant} 0 0;background:var(--lime)"></i><i style="flex:${r.cooked} 0 0;background:var(--ink)"></i><i style="flex:${r.general} 0 0;background:#9a9a92"></i></div>`:'<div class="bar e"></div>'}</div><small>${s?d.n:'None'}</small></div>`}).join('');
+const smp=D.e.some(x=>x.sample)||D.l.some(x=>x.sample);
+return `<h1>This week</h1><p class="sub">Last 7 days, ${esc(st.station)}.</p>
+<div class="g"><div class="card"><b>${logged} / 7</b><span>Days logged</span></div><div class="card"><b>${med} s</b><span>Typical weigh-in time</span></div><div class="card"><b>${cl}%</b><span>Clean weigh-ins</span></div></div>
+<div class="card"><div class="chart">${cols}</div><div class="lg"><i style="background:var(--lime)"></i>Raw plant scraps<i style="background:var(--ink)"></i>Cooked and plate<i style="background:#9a9a92"></i>General</div></div>
+<div class="card"><small>Measured on this station</small><b class="big">${avg.toFixed(1)} kg</b><small>Average per logged day</small><hr><small>Hotel estimate</small><b class="big">About 300 kg</b><small>A day, hotel-reported. This covers one station, not the whole hotel.</small></div>
+<button class="btn" data-a="csv">Export CSV</button>${st.csv?`<textarea class="txt" readonly rows="6">${esc(csv())}</textarea>`:''}
+${smp?'<button class="btn ghost" style="margin-top:10px" data-a="clear">Clear sample data</button>':''}`}
+
+function hand(){const L=D.l,lbl={ready:'Ready',requested:'Requested',approved:'Approved',done:'Handed over'};
+const lot=(x,b)=>`<div class="card"><span class="pill">${lbl[x.status]}</span><h3>${x.kg.toFixed(1)} kg clean plant scraps</h3><small>${esc(x.station)}${x.sample?' · sample':''}${x.group?' · '+esc(x.group)+(x.time?', '+esc(x.time):''):''}</small>${b||''}</div>`;
+const done=x=>x.status=='done'?`<p>Sent ${x.kg.toFixed(1)} kg, received ${x.recv.toFixed(1)} kg. Difference: ${(x.kg-x.recv).toFixed(1)} kg.</p>`:'';
+let body;
+if(st.role=='rec'){const r=L.filter(x=>x.status=='ready'),m=L.filter(x=>x.status!='ready');
+body=`<p class="sub" style="font-size:15px">Choose a clean lot, request a pickup, and enter your group name and preferred time.</p><h3>Clean scraps available</h3>`+(r.length?r.map(x=>lot(x,st.open==x.id?`<input id="grp" class="txt" placeholder="Group or farm name"><select id="tm" class="txt"><option>Friday, 9:00 to 11:00</option><option>Saturday, 9:00 to 11:00</option><option>Monday, 14:00 to 16:00</option></select><button class="btn sm" data-a="send" data-id="${x.id}">Send request</button>`:`<br><button class="btn sm" data-a="form" data-id="${x.id}">Request pickup</button>`)).join(''):'<div class="card"><h3>No clean scraps ready yet</h3><small>Clean raw plant scraps appear here after the kitchen weighs them.</small></div>')
++(m.length?'<h3>Your requests</h3>'+m.map(x=>lot(x,x.status=='requested'?'<p><small>Waiting for the hotel to agree.</small></p>':x.status=='approved'?'<p><small>Approved. Both weights are recorded at pickup.</small></p>':done(x))).join(''):'');
+}else body=`<p class="sub" style="font-size:15px">Agree to pickups and record the weight received. Nothing leaves the kitchen until you agree.</p>`+(L.length?L.map(x=>lot(x,x.status=='ready'?'<p><small>Waiting for a recipient.</small></p>':x.status=='requested'?`<br><button class="btn sm" data-a="ok" data-id="${x.id}">Agree to pickup</button>`:x.status=='approved'?`<input id="r-${x.id}" class="txt" inputmode="decimal" placeholder="Weight received (kg)"><p class="err" id="rerr-${x.id}" role="alert"></p><button class="btn sm" data-a="recv" data-id="${x.id}">Confirm hand over</button>`:done(x))).join(''):'<div class="card"><h3>No lots yet</h3></div>');
+return `<h1>Hand over</h1><div class="seg"><button data-role="rec" class="${st.role=='rec'?'on':''}">Recipient</button><button data-role="staff" class="${st.role=='staff'?'on':''}">Hotel staff</button></div>
+<details class="card"><summary>How the hand over works</summary><ol><li>The kitchen weighs a clean bin of raw plant scraps and a lot appears here.</li><li>A recipient requests a pickup.</li><li>Hotel staff agree. Nothing is collected until they do.</li><li>The weight sent and received are both recorded, so every kilo is traced.</li></ol></details>${body}
+<p class="note">Cooked food, meat and dairy are never offered.</p>`}
+
+function render(){$('#demo').hidden=!(D.e.some(x=>x.sample)||D.l.some(x=>x.sample));$('#off').hidden=navigator.onLine;
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==st.tab));$('#v').innerHTML=(st.storageError?`<p class="err" role="alert">Couldn't save on this device. Please keep this page open.</p>`:'')+{weigh,see,hand}[st.tab]()}
+function persist(){st.storageError=!api.save(D);return !st.storageError}
+
+function save(){const kg=parseFloat($('#kg').value);
+if(!st.s||!(kg>0)||st.c===null){$('#err').textContent='Pick a bin, enter the weight and say whether it was clean.';return}
+const secs=Math.round((Date.now()-(st.t0||Date.now()))/1000),on=navigator.onLine,e={id:uid(),ts:Date.now(),s:st.s,kg,clean:st.c,secs,station:st.station,sample:0,synced:0},lotNew=e.s=='plant'&&e.clean;
+D.e.push(e);if(lotNew)D.l.push({id:uid(),kg,status:'ready',station:e.station,sample:0});if(!persist()){render();return}
+$('#sh').innerHTML=`<div class="tick">✓</div><h2>Saved</h2><p>Saved: ${kg.toFixed(1)} kg ${STR[e.s][0].toLowerCase()}</p><p>Weigh-in took ${secs} seconds</p><small>This helps us check whether weighing fits a busy kitchen. It does not rate individual staff.</small>${lotNew?'<p><b>A clean lot is now ready on the Hand over tab.</b></p>':''}${on?'':'<p><span class="pill">Saved on this device. It will upload once the server is connected.</span></p>'}<button class="btn" data-a="again">Weigh another</button><button class="btn ghost" data-a="today">See today</button>`;
+$('#sheet').classList.add('on');Object.assign(st,{s:null,w:'',c:null,t0:null})}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,a=d.a,L=id=>D.l.find(x=>x.id==id);
+if(d.t){st.tab=d.t}else if(d.s){st.s=d.s;st.t0=st.t0||Date.now()}else if(d.c){st.c=d.c=='1';st.t0=st.t0||Date.now()}
+else if(d.w){st.w=String(Math.max(0,+((parseFloat($('#kg').value)||0)+ +d.w).toFixed(1)));st.t0=st.t0||Date.now()}
+else if(d.role){st.role=d.role;st.open=null}
+else if(a=='save')return save();
+else if(a=='again'||a=='today'){$('#sheet').classList.remove('on');if(a=='today')st.tab='see'}
+else if(a=='csv'){st.csv=!st.csv;try{const u=URL.createObjectURL(new Blob([csv()],{type:'text/csv'})),k=document.createElement('a');k.href=u;k.download='t2grn-weigh-ins.csv';k.click()}catch(x){}}
+else if(a=='clear'){D.e=D.e.filter(x=>!x.sample);D.l=D.l.filter(x=>!x.sample)}
+else if(a=='form'){st.open=d.id}
+else if(a=='send'){const g=$('#grp').value.trim();if(!g){$('#grp').focus();return}Object.assign(L(d.id),{status:'requested',group:g,time:$('#tm').value});st.open=null}
+else if(a=='ok'){L(d.id).status='approved'}
+else if(a=='recv'){const r=parseFloat($('#r-'+d.id).value),x=L(d.id),err=$('#rerr-'+d.id);if(!(r>0)||r>x.kg){err.textContent=`Enter a weight greater than 0 and no more than ${x.kg.toFixed(1)} kg.`;$('#r-'+d.id).focus();return}Object.assign(x,{status:'done',recv:r})}
+else return;
+persist();render()});
+$('#v').addEventListener('input',e=>{if(e.target.id=='kg'){st.w=e.target.value;st.t0=st.t0||Date.now()}});
+$('#stn').addEventListener('change',e=>{st.station=e.target.value;if(st.tab=='see')render()});
+addEventListener('online',render);addEventListener('offline',render);
+render();
+</script></body></html>
